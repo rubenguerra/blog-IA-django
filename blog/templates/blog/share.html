@@ -1,0 +1,42 @@
+{% extends 'blog/base.html' %}
+{% block titulo %} Compartir post {% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor">
+    {% if sent %}
+    <hr>
+
+    {% else %}
+
+    <div class="contenedor">
+
+
+    </div>
+    <form class="forms" method="post" style="
+    width: 25rem;
+    margin: auto;
+    background: #c2e9fb;
+    padding: 10px 20px;
+    margin-top: 1em;
+    box-sizing: border-box;
+    border-radius: 7px;
+    margin-bottom: 1em;
+">
+        <h2><span>Compartir "{{ post.titulo }}" al e-mail</span></h2>
+        {{ form.as_p }}
+        {% csrf_token %}
+        <p><input type="submit" value="Compartir" style="width: 100%;
+    margin-bottom: 20px;
+    padding: 5px;
+    box-sizing: border-box;
+    border: none;
+    background: #a1c4fd;
+"></p>
+    </form>
+    {% endif %}
+
+</div>
+{% endblock %}
+
+

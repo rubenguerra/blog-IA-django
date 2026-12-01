@@ -1,0 +1,17 @@
+{% load static %}
+
+<div class="newsletter" data-aos="fade-up" data-aos-delay="200">
+    <h2 data-aos="fade-left" data-aos-delay="100">Suscripción</h2>
+    <p data-aos="fade-left" data-aos-delay="100">Suscríbete a nuestro blog para conocer más.</p>
+
+
+    <form data-aos="fade-left" data-aos-delay="100" action="{% url 'blog:suscribir' %}" method="post" class="form-element">
+        {% csrf_token %}
+        <input style="font-size: 1.1rem; background: linear-gradient(25deg, #a1c4fd 0%, #c2e9fb 80%); border: none;
+            border-radius: 0.5rem; padding: 0.5rem;" type="email" name="correo" placeholder="Email" required aria-label="Correo electrónico">
+        <button type="submit" aria-label="Suscribirse" style="background: transparent; border: none; cursor: pointer; padding: 5px;">
+            <span><i class="fas fa-chevron-right"></i></span>
+        </button>
+    </form>
+
+</div>

@@ -1,0 +1,44 @@
+{% load blog_tags %}
+{% load static %}
+
+<aside class="sidebar" style="margin: 1.5rem;">
+    <div class="category">
+        <h2 data-aos="fade-left" data-aos-delay="100">Categorías</h2><br>
+        {% obtener_categorias_con_conteo as categorias_sidebar %}
+        <ul class="category-list">
+            {% for cat in categorias_sidebar %}
+                <li class="list-items" data-aos="fade-left" data-aos-delay="{{ forloop.counter }}00">
+                    <a href="{{ cat.get_absolute_url }}">{{ cat.nombre }}</a>
+                    <span>({{ cat.total_posts|stringformat:"02d" }})</span>
+                </li>
+            {% empty %}
+                <li class="list-items">No hay categorías disponibles aún.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+
+                    <div class="popular-post">
+                        <h2 data-aos="fade-left" data-aos-delay="100">Más recientes</h2>
+                        {% mostrar_ultimos_posts 5 %}
+                    </div>
+
+                    <div class="popular-tags">
+                        <h2 data-aos="fade-left" data-aos-delay="100">Tags Populares</h2><br>
+                        {% obtener_tags_populares 8 as tags_populares %}
+                        <div class="tags flex-row">
+                            {% for tag in tags_populares %}
+
+                    <span class="tag" data-aos="flip-up" data-aos-delay="{{ forloop.counter }}00">
+                        {{ tag.name }}
+                    </span>
+
+                    {% empty %}
+                        <span class="tag">Inteligencia Artificial</span>
+                    {% endfor %}
+                        </div>
+
+
+                        {% include "blog/suscribir.html" %}
+                    </div>
+</aside>

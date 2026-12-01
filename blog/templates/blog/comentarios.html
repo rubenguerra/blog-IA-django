@@ -1,0 +1,61 @@
+{% load static %}
+
+<div class="contenedor">
+
+    {% with comentarios.count as total_comentarios %}
+    {% if comentarios.count == 0 %}
+    <p>No hay ningún comentario aún. Sé el primero en comentar</p>
+    {% else %}
+    <h4>
+        <span>Hay {{ total_comentarios }} comentario{{ total_comentarios|pluralize }} a este post.</span>
+    </h4>
+    {% endif %}
+    {% endwith %}
+
+    {% for comentario in comentarios %}
+    <div class="comentario">
+                 <span>
+                Comentario {{ forloop.counter }} por {{ comentario.nombre }}
+                {{ comentario.creado }}
+
+                {{ comentario.contenido|linebreaks }}
+                 </span>
+    </div>
+
+    {% endfor %}
+
+    {% if nuevo_comentario %}
+    <p>Tu comentario ha sido añadido.</p>
+    {% else %}
+
+</div>
+
+<div class="contenedor" data-aos="fade-up" data-aos-delay="200">
+
+    <form method="post" class="form" style="
+    width: 100%;
+    margin: auto;
+    background: #c2e9fb;
+    padding: 10px 20px;
+    margin-top: 1em;
+    box-sizing: border-box;
+    border-radius: 7px;
+    margin-bottom: 1em;
+">
+
+        <h4>Añade un comentario.</h4>
+        {{ comentario_form.as_p }}
+        {% csrf_token %}
+        <p><input type="submit" value="Agregar comentario" style="width: 100%;
+    margin-bottom: 20px;
+    padding: 5px;
+    box-sizing: border-box;
+    border: none;
+    background: #a1c4fd;
+"></p>
+    </form>
+
+
+    {% endif %}
+
+</div>

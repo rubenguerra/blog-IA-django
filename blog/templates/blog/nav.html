@@ -1,0 +1,54 @@
+{% load static %}
+
+       <!-- Navegacion -->
+       <nav class="nav">
+        <div class="nav-menu flex-row">
+            <div class="nav-brand">
+                <a href="{% url 'blog:index' %}" class="text-gray"><i class="fab fa-battle-net"></i><em> - IA </em>en Español</a>
+            </div>
+            <div class="toggle-collapse">
+                <div class="toggle-icons">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+            <div>
+                <ul class="nav-items">
+
+                <li class="nav-link">
+                    <a href="{% url 'blog:general' %}">General</a>
+                </li>
+                <li class="nav-link">
+                    <a href="{% url 'blog:machinelearning' %}">Machine Learning</a>
+                </li>
+                <li class="nav-link">
+                    <a href="{% url 'blog:deeplearning' %}">Deep Learning</a>
+                </li>
+
+                <li class="nav-link">
+                    <a href="{% url 'blog:matematica' %}">Matemáticas</a>
+                </li>
+                    <!--
+                <li class="nav-link">
+                    <a href="{% url 'blog:contacto' %}">Escríbenos</a>
+                </li> -->
+                </ul>
+            </div>
+            <div class="social text-gray">
+                <form action="{% url 'blog:buscar_posts' %}" method="get" class="form-busqueda">
+                    <input style="padding: 2px; border: None;" type="text" name="query" placeholder="Buscar sobre IA..." minlength="3" required>
+                    <select style="padding: 2px; border: None;" name="buscar_en" aria-label="Filtrar búsqueda por">
+                    <option value="titulo">Título / Tags</option>
+                    <option value="contenido">Contenido</option>
+                    <option value="autor">Autor</option>
+                    </select>
+                <button style="padding: 2px; border: none; background-color: rgb(83, 182, 212);" type="submit" aria-label="Buscar">
+                    <i class="fas fa-search"></i>
+                </button>
+                </form>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Navegacion -->
+

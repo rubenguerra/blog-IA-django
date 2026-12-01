@@ -1,0 +1,30 @@
+{% load static %}
+
+<!-- Blog carrusel -->
+<section>
+            <div class="blog" style="background-image: url('{% static 'css/imagen_secundaria.jpg' %}');">
+                <div class="contenedor">
+                    <div class="owl-carousel owl-theme blog-post">
+
+                        {% for post in mas_comentados %}
+
+                        <div class="blog-content" data-aos="flip-up" data-aos-delay="{{ forloop.counter }}00">
+                            <img src="{{ post.imagen_referencial.url }}" alt="Post">
+                            <div class="blog-title">
+                                <h2><a href="{{ post.get_absolute_url }}">{{ post.titulo }}</a></h2>
+                                <button class="btn btn-blog">{{ post.categoria }}</button>
+                                <!-- <span>5 minutos.</span>-->
+                            </div>
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+                    <div class="owl-navigation" data-aos="flip-up" data-aos-delay="200">
+                        <span class="owl-nav-prev"><i class="fas fa-long-arrow-alt-left"></i></span>
+                        <span class="owl-nav-next"><i class="fas fa-long-arrow-alt-right"></i></span>
+                    </div>
+                </div>
+            </div>
+</section>
+<!-- Blog carrusel -->

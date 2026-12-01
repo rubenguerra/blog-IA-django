@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+{% load blog_tags %}
+{% load static %}
+
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %} IA en Español {% endblock titulo %}</title>
+    <link rel="shortcut icon" href="" type="image/x-icon" />
+
+    <link rel="stylesheet" href="{% static 'django_ckeditor_5/dist/styles.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+        <!-- Font Awesome -->
+
+
+    <!-- Owl-Carousel -->
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+
+    <link rel="alternate" type="application/rss+xml" title="IA en Español - RSS Feed" href="{% url 'blog:post_feed' %}">
+
+
+    <!-- Biblioteca AOS (Animation On Scroll Librery) -->
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true
+          },
+          options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+            renderActions: {
+              findScript: [10, function (doc) {
+                for (const node of document.querySelectorAll('.ck-content')) {
+                  node.innerHTML = node.innerHTML.replace(/&nbsp;/g, ' ');
+                }
+              }, '']
+            }
+          }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://jsdelivr.net"></script>
+
+
+
+</head>
+<body>
+
+    {% include 'blog/nav.html' %}
+
+
+    {% if messages %}
+        <div style="margin-top: 10px; margin-left: 10px;">
+            {% for message in messages %}
+                <p style="font-size: 0.85rem; color: {% if message.tags == 'error' %}#ff6b6b{% else %}#51cf66{% endif %};">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+
+    <!-- Seccion principal -->
+    <main>
+ <!-- Contenido-------------------->
+    {% block contenido %}
+    {% endblock %}
+
+ <!-- Contenido         -->
+    </main>
+
+    {% include 'blog/footer.html' %}
+
+        <!-- Biblioteca Jquery -->
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+
+    <!-- Owl carousel -->
+    <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+
+    <!-- Biblioteca AOS (Animation On Scroll Librery) -->
+
+    <script src="{% static 'js/aos.js' %}"></script>
+
+    <!-- Biblioteca AOS (Animation On Scroll Librery) -->
+    <script src="{% static 'js/principal.js' %}"></script>
+
+
+
+
+</body>
+</html>

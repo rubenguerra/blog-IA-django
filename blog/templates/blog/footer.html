@@ -1,0 +1,78 @@
+{% load static %}
+
+    <!-- Pie de página -->
+    <footer class="footer" id="footer">
+        <div class="contenedor">
+            <div class="sobre-nos" data-aos="fade-right" data-aos-delay="200">
+                <h2>Sobre nosotros</h2>
+                <p style="color: whitesmoke;">Queremos aprender, y queremos compartir lo que aprendemos, de esa forma navegar el momento presente de forma segura.</p>
+            </div>
+            <div class="newsletter" data-aos="fade-right" data-aos-delay="200">
+                <h2>Newsletter</h2>
+                <p style="color: whitesmoke;">Mantente actualizado con nuestros posts</p><br>
+
+                <form action="{% url 'blog:suscribir' %}" method="post" class="form-element">
+                    {% csrf_token %}
+                    <input style="font-size: 1rem; background: linear-gradient(25deg, #a1c4fd 0%, #c2e9fb 80%); border: none;" type="email" name="correo" placeholder="Email" required aria-label="Correo electrónico">
+                    <button type="submit" aria-label="Suscribirse" style="background: transparent; border: none; cursor: pointer; padding: 10px;">
+                        <span><i class="fas fa-chevron-right"></i></span>
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="instagram" data-aos="fade-left" data-aos-delay="200">
+                <h2>Algunos posts</h2>
+                    <div class="flex-row">
+                    {% if posts_footer_fila1 %}
+                        {% for post in posts_footer_fila1 %}
+                            <img src="{{ post.imagen_referencial.url }}" alt="{{ post.titulo }}">
+                        {% endfor %}
+                    {% endif %}
+                    </div>
+
+
+                    <div class="flex-row">
+                    {% if posts_footer_fila2 %}
+                        {% for post in posts_footer_fila2 %}
+                           <img src="{{ post.imagen_referencial.url }}" alt="{{ post.titulo }}">
+                        {% endfor %}
+                    {% endif %}
+                    </div>
+
+
+
+            </div>
+
+            <div class="follow" data-aos="fade-left" data-aos-delay="200">
+                <h2>Seguir</h2>
+                <p>Redes sociales</p>
+                <div>
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-youtube"></i>
+                    <a href="{% url 'blog:post_feed' %}" target="_blank" rel="noopener noreferrer" title="Suscribirse por RSS" aria-label="Suscribirse al Feed RSS">
+                        <svg xmlns="http://w3.org" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color: #ee802f;">
+                        <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"/>
+                        </svg>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        <div class="rights flex-row">
+            <h4 class="text-gray">
+                <p style="color: whitesmoke;">&copy; 2021 Realizado por Rubén Guerra</p>
+                <a href="#" target="_black">
+                    <i class="fab fa-youtube"></i>
+                    Channel
+                </a>
+            </h4>
+        </div>
+        <div class="subir">
+            <span><i class="fas fa-arrow-circle-up fa-2x"></i></span>
+        </div>
+    </footer>
+
+    <!-- Pie de página -->

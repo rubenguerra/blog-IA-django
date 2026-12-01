@@ -1,0 +1,139 @@
+{% extends 'blog/base.html' %}
+
+{% load blog_tags %}
+{% load static %}
+
+
+{% block contenido %}
+
+
+        <section class="showcase" data-aos="fade-down" data-aos-delay="100">
+            <div >
+            <img src="{{ principal.categoria.imagen_referencial.url }}" alt="imagen-categoria">
+            <div class="sobreescrito"></div>
+            <div class="texto">
+                <h3>{{ principal.categoria | upper }}</h3><br>
+                <h1>{{ principal.titulo }}</h1>
+                <p style="color: whitesmoke;">{{ principal.descripcion | truncatewords_html:30 }}</p>
+                <a href="{{ principal.get_absolute_url }}">Leer mas...</a>
+            </div>
+            </div>
+        </section>
+
+         <!-- Sección carrusel -->
+        {% get_posts_mas_comentados 5 %}
+        <!-- Sección carrusel -->
+
+
+        <!-- Contenido-------------------->
+
+        <section class="contenedor">
+            <div class="site-content">
+                <div class="posts">
+                    <div class="post-content" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="post-image">
+                            <div>
+                                <img class="img" src="{{ post1.imagen_referencial.url }}" alt="post1">
+                            </div>
+                            <div class="post-info flex-row">
+                                <span><i class="fas fa-user text-gray"></i>&nbsp;&nbsp;{{ post1.autor.nombre }}</span>
+                                <span><i class="fas fa-calendar-alt text-gray"></i>&nbsp;&nbsp;{{ post1.fecha_publicacion }}</span>
+                                <span>{{ post1.comentario}}</span>
+                            </div>
+                        </div>
+
+                        <div class="post-title">
+                            <a href="{{ post1.get_absolute_url }}">{{ post1.titulo }}</a>
+                            <p>{{ post1.descripcion }}</p><br>
+                            <a href="{{ post1.get_absolute_url }}">
+                               <button class="btn post-btn">Leer más &nbsp;<i class="fas fa-arrow-right"></i></button>
+                            </a>
+                            <hr>
+                        </div>
+
+                    </div>
+
+                    <div class="post-content" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="post-image">
+                            <div>
+                                <img class="img" src="{{ post2.imagen_referencial.url }}" alt="post2">
+                            </div>
+                            <div class="post-info flex-row">
+                                <span><i class="fas fa-user text-gray"></i>&nbsp;&nbsp;{{ post2.autor.nombre }}</span>
+                                <span><i class="fas fa-calendar-alt text-gray"></i>&nbsp;&nbsp;{{ post2.fecha_publicacion }}</span>
+                                <span>{{ post2.comentario}}</span>
+                            </div>
+                        </div>
+
+                        <div class="post-title">
+                            <a href="{{ post2.get_absolute_url }}">{{ post2.titulo }}</a>
+                            <p>{{ post2.descripcion }}</p><br>
+                            <a href="{{ post2.get_absolute_url }}">
+                                <button class="btn post-btn">Leer más &nbsp;<i class="fas fa-arrow-right"></i></button>
+                            </a>
+
+                            <hr>
+                        </div>
+
+                    </div>
+
+                    <div class="post-content" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="post-image">
+                            <div>
+                                <img class="img" src="{{ post3.imagen_referencial.url }}" alt="post3">
+                            </div>
+                            <div class="post-info flex-row">
+                                <span><i class="fas fa-user text-gray"></i>&nbsp;&nbsp;{{ post3.autor.nombre }}</span>
+                                <span><i class="fas fa-calendar-alt text-gray"></i>&nbsp;&nbsp;{{ post3.fecha_publicacion }}</span>
+                                <span>{{ post3.comentario}}</span>
+                            </div>
+                        </div>
+
+                        <div class="post-title">
+                            <a href="{{ post3.get_absolute_url }}">{{ post3.titulo }}</a>
+                            <p>{{ post3.descripcion }}</p><br>
+                            <a href="{{ post3.get_absolute_url }}">
+                                <button class="btn post-btn">Leer más &nbsp;<i class="fas fa-arrow-right"></i></button>
+                            </a>
+
+                            <hr>
+                        </div>
+
+                    </div>
+
+                    <div class="post-content" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="post-image">
+                            <div>
+                                <img class="img" src="{{ post4.imagen_referencial.url }}" alt="post4">
+                            </div>
+                            <div class="post-info flex-row">
+                                <span><i class="fas fa-user text-gray"></i>&nbsp;&nbsp;{{ post4.autor.nombre }}</span>
+                                <span><i class="fas fa-calendar-alt text-gray"></i>&nbsp;&nbsp;{{ post4.fecha_publicacion }}</span>
+                                <span>{{ post4.comentario}}</span>
+                            </div>
+                        </div>
+
+                        <div class="post-title">
+                            <a href="{{ post4.get_absolute_url }}">{{ post4.titulo }}</a>
+                            <p>{{ post4.descripcion }}</p><br>
+                            <a href="{{ post4.get_absolute_url }}">
+                                <button class="btn post-btn">Leer más &nbsp;<i class="fas fa-arrow-right"></i></button>
+                            </a>
+
+                            <hr>
+                        </div>
+
+                    </div>
+
+                    <!-- Sección de paginación -->
+
+                </div>
+
+                <!-- Sección Aside -->
+                {% include "blog/aside.html" %}
+
+            </div>
+        </section>
+
+
+{% endblock %}

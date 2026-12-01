@@ -1,0 +1,54 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<section class="contenedor" style="padding: 2rem 0;">
+    <h2>Resultados de búsqueda</h2>
+
+    <!-- Formulario para refinar la búsqueda -->
+    <form action="{% url 'blog:buscar_posts' %}" method="get" style="margin-bottom: 2rem;">
+        {{ form.query }}
+        {{ form.buscar_en }}
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if query %}
+        <p>Se encontraron <strong>{{ total_resultados }}</strong> artículo(s) para: <em>"{{ query }}"</em></p>
+
+        {% if posts %}
+            <div class="posts-grid">
+                {% for post in posts %}
+                    <article class="post-content">
+                        <div class="post-image">
+                            <a href="{{ post.get_absolute_url }}">
+                                <img src="{{ post.imagen_referencial.url }}" alt="{{ post.titulo }}">
+                            </a>
+                        </div>
+                        <div class="post-title">
+                            <a href="{{ post.get_absolute_url }}">{{ post.titulo }}</a>
+                            <p>{{ post.descripcion|truncatewords:25 }}</p>
+                            <small>Nivel: {{ post.get_nivel_display }} · {{ post.tiempo_lectura }} min de lectura</small>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <!-- Paginación conservando los parámetros de búsqueda -->
+            {% if posts.has_other_pages %}
+            <div class="pagination">
+                {% if posts.has_previous %}
+                    <a href="?query={{ query }}&buscar_en={{ buscar_en }}&page={{ posts.previous_page_number }}">&laquo; Anterior</a>
+                {% endif %}
+                <span>Página {{ posts.number }} de {{ posts.paginator.num_pages }}</span>
+                {% if posts.has_next %}
+                    <a href="?query={{ query }}&buscar_en={{ buscar_en }}&page={{ posts.next_page_number }}">Siguiente &raquo;</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        {% else %}
+            <p>No encontramos artículos que coincidan con tu búsqueda. Intenta con otras palabras clave.</p>
+        {% endif %}
+    {% else %}
+        <p>Escribe al menos 3 caracteres para buscar artículos en el blog.</p>
+    {% endif %}
+</section>
+{% endblock %}
