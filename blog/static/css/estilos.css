@@ -58,8 +58,9 @@ a {
   
   p {
     font-family: 'Poppins', sans-serif;
-    color: var(--bg-color);
-    font-size: 0.9rem;
+    color: color: #222;;
+    line-height: 1.75;
+    font-size: 0.9rem
   }
   
   section {
@@ -108,7 +109,7 @@ a {
 }
 
 .collapse {
-  height: 30rem;
+  height: 27rem;
 }
 
 .nav .nav-items .nav-link {
@@ -188,7 +189,7 @@ a {
 }
 
 .texto h3{
-    font-size: 2em;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
     font-weight: 400;
     line-height: 1em;
     padding-right: 1em;
@@ -196,8 +197,8 @@ a {
 }
 
 .texto h1{
-    font-size: 4em;
-    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 500;
     line-height: 1.2em;
     text-shadow: 0.1px 0.1px #111;
 }
@@ -304,11 +305,12 @@ section .contenedor .owl-nav {
 
 main .site-content {
   display: grid;
-  grid-template-columns: 70% 30%;
+  grid-template-columns: minmax(0, 70%) minmax(0, 30%);
 }
 
 main .post-content {
   width: 100%;
+  min-width: 0;
 }
 
 main .site-content .post-content > .post-image,
@@ -532,14 +534,6 @@ footer.footer .subir span:hover {
 
 /* Pie de pagina */
 
-/* MathJax */
-
-mjx-container[jax="CHTML"][display="true"] {
-    overflow-x: auto;
-    overflow-y: hidden;
-    max-width: 100%;
-    padding: 0.5rem 0;
-}
 
 
 /* Vista menor o igual a 1130px */
@@ -559,6 +553,32 @@ mjx-container[jax="CHTML"][display="true"] {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* === MathJax Responsive (Global) === */
+
+/* Ecuaciones en bloque ($$ ... $$) con scroll horizontal */
+mjx-container[display="true"] {
+    display: block !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 0.75rem 0;
+    -webkit-overflow-scrolling: touch; /* Deslizamiento suave en iOS */
+}
+
+/* Evita que el SVG interno se encoja y se vuelva ilegible */
+mjx-container[display="true"] > svg {
+    max-width: none !important;
+}
+
+/* Fórmulas en línea ($ ... $) dentro de párrafos */
+mjx-container:not([display="true"]) {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+}
+
 
 /* Vista menor o igual a 1130px */
 
@@ -580,12 +600,7 @@ mjx-container[jax="CHTML"][display="true"] {
     .showcase img{
         width: 100vw;
     }
-    .texto h3{
-        font-size: 1.3em;
-    }
-    .texto h1{
-        font-size: 2em;
-    }
+
 
   main .site-content {
     grid-template-columns: 100%;
@@ -622,6 +637,10 @@ mjx-container[jax="CHTML"][display="true"] {
   nav .toggle-collapse {
     width: 80% !important;
   }
+  main .site-content .post-content > .post-image, .post-title {
+        padding: 1.1rem; /* Reduce márgenes laterales para ganar espacio de lectura */
+    }
+
 }
 
 /* Vista menos o igual a 520px 

@@ -30,26 +30,18 @@
     <!-- Biblioteca AOS (Animation On Scroll Librery) -->
     <link rel="stylesheet" href="{% static 'css/aos.css' %}">
 
-    <script>
-        window.MathJax = {
-          tex: {
-            inlineMath: [['$', '$'], ['\\(', '\\)']],
-            displayMath: [['$$', '$$'], ['\\[', '\\]']],
-            processEscapes: true
-          },
-          options: {
-            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
-            renderActions: {
-              findScript: [10, function (doc) {
-                for (const node of document.querySelectorAll('.ck-content')) {
-                  node.innerHTML = node.innerHTML.replace(/&nbsp;/g, ' ');
-                }
-              }, '']
-            }
-          }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://jsdelivr.net"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    }
+  };
+</script>
 
 
 
@@ -96,6 +88,20 @@
     <script src="{% static 'js/principal.js' %}"></script>
 
 
+    <!-- Configuración e importación de MathJax -->
+
+
+<script>
+MathJax = {
+  tex: {
+    inlineMath: {'[+]': [['$', '$']]}
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
 
 
 </body>

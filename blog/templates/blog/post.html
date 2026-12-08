@@ -17,7 +17,7 @@
                         <img class="img" src="{{ post.imagen_referencial.url }}" alt="post">
                     </div>
                     <div class="post-info flex-row">
-                        <span><i class="fas fa-user text-gray"></i>&nbsp;&nbsp;{{ post.autor }}</span>
+                        <span><i class="fas fa-user text-gray"></i>&nbsp;&nbsp;{{ post.autor.first_name }}</span>
                         <span><i
                                 class="fas fa-calendar-alt text-gray"></i>&nbsp;&nbsp;{{ post.fecha_publicacion }}</span>
                         <span>{{ post.comentarios.count }}</span> <!-- Corregir aqui el numero de comentarios-->
@@ -27,11 +27,11 @@
                 <div class="post-title">
 
                     <h1>{{ post.titulo }}</h1><br>
-                    <p style="line-height: 150%; font-size: 1rem; color: black;">{{ post.descripcion }}</p>
+                    <p style="line-height: 150%; font-size: 1rem; ">{{ post.descripcion }}</p>
                     <br>
                     <hr>
                     <br>
-                    <article class="ck-content post-content" style="line-height: 1.5;">
+                    <article class="ck-content post-content">
                         <p>
                             {{ post.contenido | safe}}
                         </p>

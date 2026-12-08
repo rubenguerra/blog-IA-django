@@ -5,7 +5,7 @@
     <p data-aos="fade-left" data-aos-delay="100">Suscríbete a nuestro blog para conocer más.</p>
 
 
-    <form data-aos="fade-left" data-aos-delay="100" action="{% url 'blog:suscribir' %}" method="post" class="form-element">
+    <form data-aos="fade-left" data-aos-delay="100" action="{% url 'blog:suscribir' %}" method="post" class="form-element" style="padding: 1rem;">
         {% csrf_token %}
         <input style="font-size: 1.1rem; background: linear-gradient(25deg, #a1c4fd 0%, #c2e9fb 80%); border: none;
             border-radius: 0.5rem; padding: 0.5rem;" type="email" name="correo" placeholder="Email" required aria-label="Correo electrónico">
