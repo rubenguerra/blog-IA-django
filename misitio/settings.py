@@ -22,6 +22,9 @@ ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '*').split(',')
 CSRF_TRUSTED_ORIGINS = [
     'https://*.run.app',
 ]
+
+X_FRAME_OPTIONS = 'SAMEORIGIN'
+
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 SITE_ID = 1
@@ -115,24 +118,16 @@ CLOUDINARY_STORAGE = {
 }
 
 # Si estás en producción (con CLOUDINARY_CLOUD_NAME configurado), usa Cloudinary; si no, local
-if os.getenv('CLOUDINARY_CLOUD_NAME'):
-    STORAGES = {
-        "default": {
-            "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
-        },
-        "staticfiles": {
-            "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
-        },
-    }
-else:
-    STORAGES = {
-        "default": {
-            "BACKEND": "django.core.files.storage.FileSystemStorage",
-        },
-        "staticfiles": {
-            "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
-        },
-    }
+
+
+STORAGES = {
+    "default": {
+        "BACKEND": "blog.storage.OptimizedImageStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
 
 
 # Email (Django 6.1 MAILERS)
@@ -148,9 +143,10 @@ CKEDITOR_5_UPLOAD_PATH = "uploads/blog/"
 
 # Usa Cloudinary en producción para que las imágenes del editor no se borren
 if os.getenv('CLOUDINARY_CLOUD_NAME'):
-    CKEDITOR_5_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
+    CKEDITOR_5_FILE_STORAGE = "blog.storage.OptimizedImageStorage"
 else:
     CKEDITOR_5_FILE_STORAGE = "blog.storage.OptimizedImageStorage"
+
 
 # Requerido por django-ckeditor-5 (estaba cortado al final de tu archivo)
 CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"
@@ -206,7 +202,17 @@ CKEDITOR_5_CONFIGS = {
                 'insertTable',
             ],
             'shouldNotGroupWhenFull': 'true'
+            },
+        'fontSize': {
+            'options': [
+                10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 26, 28, 32, 36, 42, 48
+            ],
+            'supportAllValues': True  # Permite conservar cualquier tamaño exacto en px si editas el HTML
         },
+        'alignment': {
+            'options': ['left', 'center', 'right', 'justify']
+        },
+
         'image': {
             'toolbar': [
                 'imageTextAlternative', '|', 'imageStyle:alignLeft',
